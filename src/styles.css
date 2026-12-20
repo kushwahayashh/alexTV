@@ -6,7 +6,8 @@
   --accent: #e50914;
   --focus: #ffffff;
   --radius: 10px;
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: 'Source Code Pro', ui-monospace, monospace;
+  font-weight: 700;
 }
 
 * {
@@ -308,6 +309,9 @@ body {
   animation: heroFade 0.6s ease-out both;
 }
 .hero__title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 700;
+  font-synthesis: weight;
   font-size: 3.6rem;
   line-height: 1.05;
   margin: 0 0 14px;
@@ -337,9 +341,11 @@ body {
 
 /* ---------- Rail ---------- */
 .rail__title {
-  font-size: 1.25rem;
-  margin: 0 0 28px;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 700;
+  font-synthesis: weight;
+  font-size: 1.9rem;
+  margin: 0 0 28px;
 }
 .rail__track {
   display: flex;
@@ -447,6 +453,9 @@ body {
   animation: heroFade 0.6s ease-out both;
 }
 .details__title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 700;
+  font-synthesis: weight;
   font-size: 3.6rem;
   line-height: 1.05;
   margin: 0 0 14px;
@@ -512,8 +521,10 @@ body {
 }
 .series__heading {
   flex: 0 0 auto;
-  font-size: 1.35rem;
+  font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 700;
+  font-synthesis: weight;
+  font-size: 1.9rem;
   margin: 0;
 }
 .series__seasons {
@@ -783,7 +794,10 @@ body {
   display: none;
 }
 .player-title {
-  font-size: 1.8rem;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 700;
+  font-synthesis: weight;
+  font-size: 2.1rem;
   margin: 0;
 }
 .player-subtitle {

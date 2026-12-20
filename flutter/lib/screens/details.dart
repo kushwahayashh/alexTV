@@ -371,12 +371,10 @@ class _DetailsContent extends StatelessWidget {
       children: [
         Text(
           media.title,
-          style: const TextStyle(
+          style: serifTitle(
             fontSize: 57.6,
             height: 1.05,
-            fontWeight: FontWeight.w700,
-            color: AppColors.text,
-            shadows: [
+            shadows: const [
               Shadow(
                 color: Color(0x99000000),
                 blurRadius: 18,
@@ -405,7 +403,7 @@ class _DetailsContent extends StatelessWidget {
               ],
               const SizedBox(width: 16),
               // Split label and value into two Texts in a center-aligned row so
-              // Poppins's lining figures (cap-height) and the mixed-case
+              // Source Code Pro's lining figures (cap-height) and the mixed-case
               // "Rating" optically align instead of sharing one baseline where
               // the number rides above the lowercase. Em dash dropped — it
               // floats at the em-box center in this font, not the baseline.
@@ -578,7 +576,7 @@ class _SeriesBarDelegate extends SliverPersistentHeaderDelegate {
 
   // Fixed bar height. The child is forced to exactly this height so its paint
   // extent always equals the declared extent — otherwise, if the content lays
-  // out shorter (e.g. a fallback font with smaller metrics before Poppins
+  // out shorter (e.g. a fallback font with smaller metrics before the font
   // loads, as on web), the pinned sliver throws "layoutExtent exceeds
   // paintExtent".
   static const double _barHeight = 82;
@@ -606,13 +604,9 @@ class _SeriesBarDelegate extends SliverPersistentHeaderDelegate {
       ),
       child: Row(
         children: [
-          const Text(
+          Text(
             'Episodes',
-            style: TextStyle(
-              color: AppColors.text,
-              fontSize: 21.6,
-              fontWeight: FontWeight.w700,
-            ),
+            style: serifTitle(fontSize: 30.4), // 1.9rem
           ),
           // 22 (not 28) because the pill strip below carries a 6px horizontal
           // pad for the focus-scale breathing room (React's `margin:-6px`
@@ -798,7 +792,7 @@ class _SeasonTabState extends State<_SeasonTab> with FocusableState {
                   : Colors.white.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(999),
             ),
-            // Merge onto the inherited DefaultTextStyle (which carries Poppins
+            // Merge onto the inherited DefaultTextStyle (which carries Source Code Pro
             // from the theme) instead of replacing it — a bare TextStyle
             // here would drop the font family back to Roboto.
             child: AnimatedDefaultTextStyle(

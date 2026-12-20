@@ -42,11 +42,7 @@ class _RailState extends State<Rail> {
           ),
           child: Text(
             widget.rail.title,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.text,
-            ),
+            style: serifTitle(fontSize: 30.4), // 1.9rem
           ),
         ),
         // Row is exactly poster-height (matches the web, where the track's

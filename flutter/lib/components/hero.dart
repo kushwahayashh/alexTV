@@ -134,12 +134,10 @@ class _HeroContent extends StatelessWidget {
       children: [
         Text(
           media.title,
-          style: const TextStyle(
+          style: serifTitle(
             fontSize: 57.6, // 3.6rem
             height: 1.05,
-            fontWeight: FontWeight.w700,
-            color: AppColors.text,
-            shadows: [
+            shadows: const [
               Shadow(
                 color: Color(0x99000000),
                 blurRadius: 18,
@@ -168,7 +166,7 @@ class _HeroContent extends StatelessWidget {
               ],
               const SizedBox(width: 16),
               // Split label and value into two Texts in a center-aligned row so
-              // Poppins's lining figures (cap-height) and the mixed-case
+              // Source Code Pro's lining figures (cap-height) and the mixed-case
               // "Rating" optically align instead of sharing one baseline where
               // the number rides above the lowercase. Em dash dropped — it
               // floats at the em-box center in this font, not the baseline.

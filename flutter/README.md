@@ -9,7 +9,7 @@ releases.
 
 - Flutter (stable, currently 3.44.x)
 - `http` for backend + TMDB calls
-- `google_fonts` (Poppins, app-wide)
+- `google_fonts` (Source Code Pro app-wide, Instrument Serif titles)
 - `video_player` with a vendored `video_player_android` patch
 - `path_provider` + `open_filex` for APK self-update
 - Native platform view (`SurfaceView`) wrapping ExoPlayer

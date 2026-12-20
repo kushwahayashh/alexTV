@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Design tokens ported 1:1 from the React prototype's CSS `:root` variables.
 class AppColors {
@@ -49,6 +50,23 @@ class AppSizes {
   static const libraryRowScrollLift = 150.0; // Library file rows
   static const searchResultScrollLift = 130.0; // Search result grid
 }
+
+/// Display-title face: Instrument Serif, mirroring the web UI's serif titles.
+/// The font only ships a 400 cut, so [fontWeight] has no real bold to map to.
+TextStyle serifTitle({
+  double fontSize = 57.6,
+  double? height,
+  FontWeight fontWeight = FontWeight.w700,
+  Color? color,
+  List<Shadow>? shadows,
+}) =>
+    GoogleFonts.instrumentSerif(
+      fontSize: fontSize,
+      height: height,
+      fontWeight: fontWeight,
+      color: color ?? AppColors.text,
+      shadows: shadows,
+    );
 
 /// Shared loading-state enum used by all screens.
 enum LoadStatus { idle, loading, ready, error }

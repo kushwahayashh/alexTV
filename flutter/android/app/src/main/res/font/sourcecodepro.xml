@@ -3,17 +3,17 @@
     <font
         android:fontStyle="normal"
         android:fontWeight="400"
-        android:font="@font/poppins_regular" />
+        android:font="@font/sourcecodepro_regular" />
     <font
         android:fontStyle="normal"
         android:fontWeight="500"
-        android:font="@font/poppins_medium" />
+        android:font="@font/sourcecodepro_medium" />
     <font
         android:fontStyle="normal"
         android:fontWeight="600"
-        android:font="@font/poppins_semibold" />
+        android:font="@font/sourcecodepro_semibold" />
     <font
         android:fontStyle="normal"
         android:fontWeight="700"
-        android:font="@font/poppins_bold" />
+        android:font="@font/sourcecodepro_bold" />
 </font-family>
