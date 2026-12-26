@@ -26,8 +26,12 @@ yarn-error.log*
 __pycache__/
 *.pyc
 
-# --- AlexStream backend ---
+# --- AlexStream backend & secrets ---
 alexstream/backend/node_modules/
 alexstream/backend/.env
 .env
+.env.*
 !.env.example
+*.jks
+*.keystore
+flutter/android/key.properties

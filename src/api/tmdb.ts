@@ -4,9 +4,9 @@
  * storage — fine to keep inline for this local prototype.
  */
 
-const API_KEY = 'YOUR_TMDB_API_KEY'
+const API_KEY = import.meta.env.TMDB_API_KEY ?? ''
 const BASE = 'https://api.themoviedb.org/3'
-const PROXY = 'https://your-worker.workers.dev/?destination='
+const PROXY = import.meta.env.TMDB_PROXY_URL ?? ''
 
 export const IMG = {
   poster: (path: string | null) =>
@@ -59,8 +59,10 @@ function normalize(item: TmdbItem, fallbackType: 'movie' | 'tv'): Media {
 async function get(path: string): Promise<TmdbItem[]> {
   const sep = path.includes('?') ? '&' : '?'
   const targetUrl = `${BASE}${path}${sep}api_key=${API_KEY}`
-  const proxiedUrl = `${PROXY}${encodeURIComponent(targetUrl)}`
-  const res = await fetch(proxiedUrl)
+  const requestUrl = PROXY
+    ? `${PROXY}${encodeURIComponent(targetUrl)}`
+    : targetUrl
+  const res = await fetch(requestUrl)
   if (!res.ok) throw new Error(`TMDB ${res.status} on ${path}`)
   const json = await res.json()
   return json.results ?? []

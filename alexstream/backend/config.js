@@ -34,15 +34,15 @@ export const FEBBOX = {
   cookie: required('FEBBOX_COOKIE'),
   // Share-link resolution (showbox.media) goes through the Cloudflare worker:
   // showbox.media blocks direct/datacenter IPs but allows Cloudflare.
-  proxyBase: process.env.PROXY_BASE || 'https://your-worker.workers.dev/?destination=',
+  proxyBase: process.env.PROXY_BASE || '',
   // Playback streams (shegu.net CDN) go through the Modal proxy: shegu blocks
   // Cloudflare egress (502/522) but not Modal's AWS IPs.
-  streamProxyBase: process.env.STREAM_PROXY_BASE || 'https://your-stream-proxy.modal.run/?destination=',
+  streamProxyBase: process.env.STREAM_PROXY_BASE || '',
 };
 
 export const TMDB = {
   baseUrl: process.env.TMDB_BASE_URL || 'https://api.themoviedb.org/3',
-  apiKey: process.env.TMDB_API_KEY || 'YOUR_TMDB_API_KEY',
+  apiKey: process.env.TMDB_API_KEY || '',
 };
 
 export const PORT = process.env.PORT || 3000;

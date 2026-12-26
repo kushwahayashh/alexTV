@@ -126,18 +126,16 @@ repeat builds.
 
 ## Backend
 
-The app talks to the AlexStream backend (see `../BACKEND_DOC.md`) at
-`https://your-alexstream-app.modal.run`. Endpoints used:
+The app talks to the AlexStream backend (see `../BACKEND_DOC.md`) configured via
+`--dart-define=ALEXSTREAM_BASE_URL=...`. Endpoints used:
 
 - `/api/resolve` — title + year → ShowBox ID
 - `/api/share-key` — ShowBox ID → FebBox share key
 - `/api/files` — share key → video file list
 - `/api/links` — file ID → stream links (with proxied URLs)
 
-TMDB is called through the Cloudflare Worker proxy (the same one the web app
-uses). The API key is currently inline in `lib/api/tmdb.dart` — fine for a
-local prototype, should move server-side / into secure storage for
-production.
+TMDB is called through the Cloudflare Worker proxy (configured via
+`--dart-define=TMDB_API_KEY=...` and `--dart-define=TMDB_PROXY_URL=...`).
 
 ## Develop
 

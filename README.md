@@ -180,8 +180,7 @@ Requires a Modal volume (`vibe-media`) mounted at `/vol` with media under
 | AlexTV Library | `https://your-library-app.modal.run` |
 | Cloudflare Worker | `https://your-worker.workers.dev` |
 
-The TMDB API key is inline in `src/api/tmdb.ts` (fine for a local prototype;
-should move server-side for production).
+Configure these in your local gitignored `.env` (see `.env.example`) and GitHub Actions Secrets.
 
 ## CI/CD
 

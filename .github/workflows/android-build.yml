@@ -69,8 +69,37 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      - name: Decode release signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/alextv-release.jks
+            cat > android/key.properties <<EOF
+          storePassword=${KEYSTORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=alextv-release.jks
+          EOF
+          fi
+
       - name: Build release APK
-        run: flutter build apk --release
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_PROXY_URL: ${{ secrets.TMDB_PROXY_URL }}
+          LIBRARY_BASE_URL: ${{ secrets.LIBRARY_BASE_URL }}
+          STREAM_PROXY_URL: ${{ secrets.STREAM_PROXY_URL }}
+          ALEXSTREAM_BASE_URL: ${{ secrets.ALEXSTREAM_BASE_URL }}
+        run: |
+          flutter build apk --release \
+            --dart-define=TMDB_API_KEY="$TMDB_API_KEY" \
+            --dart-define=TMDB_PROXY_URL="$TMDB_PROXY_URL" \
+            --dart-define=LIBRARY_BASE_URL="$LIBRARY_BASE_URL" \
+            --dart-define=STREAM_PROXY_URL="$STREAM_PROXY_URL" \
+            --dart-define=ALEXSTREAM_BASE_URL="$ALEXSTREAM_BASE_URL"
 
       # Give the APK a stable name so every release has the same asset filename.
       - name: Rename APK

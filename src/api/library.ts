@@ -5,7 +5,7 @@
  * the full API directly, so listing hits `/list?path=` straight against it.
  */
 
-const LIBRARY_BASE = 'https://your-library-app.modal.run'
+const LIBRARY_BASE = (import.meta.env.LIBRARY_BASE_URL ?? '').replace(/\/+$/, '')
 
 export type LibraryFile = {
   type: 'file'

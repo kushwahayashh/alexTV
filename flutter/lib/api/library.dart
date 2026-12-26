@@ -9,15 +9,16 @@ library;
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-const _base = 'https://your-library-app.modal.run';
+const _base = String.fromEnvironment('LIBRARY_BASE_URL');
 
 /// Cloudflare Worker that proxies the library stream. The Modal tunnel is slow
 /// from some regions; routing the final URL through the worker speeds it up.
 /// The worker expects the target as a URL-encoded `?destination=` param.
-const _proxy = 'https://your-stream-worker.workers.dev/?destination=';
+const _proxy = String.fromEnvironment('STREAM_PROXY_URL');
 
-/// Wrap a resolved stream URL so it streams through [_proxy].
-String _proxied(String url) => '$_proxy${Uri.encodeComponent(url)}';
+/// Wrap a resolved stream URL so it streams through [_proxy] when configured.
+String _proxied(String url) =>
+    _proxy.isNotEmpty ? '$_proxy${Uri.encodeComponent(url)}' : url;
 
 /// A playable media file in the library.
 class LibraryFile {

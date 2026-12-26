@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
-const _base = 'https://your-alexstream-app.modal.run';
+const _base = String.fromEnvironment('ALEXSTREAM_BASE_URL');
 
 /// Method channel to the native full-screen ExoPlayer (see MainActivity /
 /// PlayerActivity on the Android side). Playback runs in a separate native

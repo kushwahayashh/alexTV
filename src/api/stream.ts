@@ -5,7 +5,7 @@
  * alexstream app.
  */
 
-const BASE = 'https://your-alexstream-app.modal.run'
+const BASE = (import.meta.env.ALEXSTREAM_BASE_URL ?? '').replace(/\/+$/, '')
 
 export type VideoFile = {
   fid: number

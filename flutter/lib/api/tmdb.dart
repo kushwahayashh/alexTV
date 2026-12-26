@@ -7,9 +7,9 @@ library;
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-const _apiKey = 'YOUR_TMDB_API_KEY';
+const _apiKey = String.fromEnvironment('TMDB_API_KEY');
 const _base = 'https://api.themoviedb.org/3';
-const _proxy = 'https://your-worker.workers.dev/?destination=';
+const _proxy = String.fromEnvironment('TMDB_PROXY_URL');
 
 class Img {
   static String poster(String? path) =>
@@ -69,9 +69,10 @@ class Rail {
 Future<List<Map<String, dynamic>>> _get(String path) async {
   final sep = path.contains('?') ? '&' : '?';
   final targetUrl = '$_base$path${sep}api_key=$_apiKey';
-  final res = await http.get(
-    Uri.parse('$_proxy${Uri.encodeComponent(targetUrl)}'),
-  );
+  final requestUrl = _proxy.isNotEmpty
+      ? '$_proxy${Uri.encodeComponent(targetUrl)}'
+      : targetUrl;
+  final res = await http.get(Uri.parse(requestUrl));
   if (res.statusCode != 200) {
     throw Exception('TMDB ${res.statusCode} on $path');
   }
